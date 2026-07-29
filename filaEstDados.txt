@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include<malloc.h>
+
+typedef struct temp
+{
+	int chave;
+	struct temp *prox;
+}membro;
+
+membro *inicio, *fim, * novo, *aux;
+
+void inserirFila (int dado){
+	novo = (membro *) malloc (sizeof (membro));
+	if (novo == NULL){
+		printf("\n Erro de alocação! \n"); return;
+	}
+	novo -> chave = dado; novo -> prox = NULL;
+	if (inicio == NULL){
+		inicio = novo;
+	}else {
+		fim -> prox = novo;
+	}
+	fim = novo;
+}
+
+void excluirFila (){
+	if (inicio == NULL){
+		printf("\n Fila vazia!\n");
+		return;
+	}
+	else{
+		aux = inicio; 
+		inicio = inicio -> prox;
+		free (aux);
+	}
+}
+
+void mostrarFila(){
+	aux = inicio; printf("\n");
+	while (aux != NULL){
+		printf ("%d ->", aux -> chave);
+		aux = aux -> prox;
+	}
+	printf ("NULL\n");
+}
+
+int main() {
+	inserirFila(10);
+	inserirFila(20);
+	inserirFila(30);
+
+	printf("\nFila atual:\n");
+	mostrarFila();
+
+	excluirFila();
+
+	printf("\nApos excluir um elemento:\n");
+	mostrarFila();
+
+	return 0;
+}

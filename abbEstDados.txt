@@ -1,0 +1,130 @@
+#include <malloc.h>
+#include <stdio.h>
+
+typedef struct temp {
+	int chave;
+	struct temp *dir;
+	struct temp *esq;
+} membro;
+
+membro *novo, *ant, *aux, *raiz;
+
+void inserir_ABB(int dado) {
+	novo = (membro *) malloc(sizeof(membro));
+	novo->chave = dado;
+	novo->esq = NULL;
+	novo->dir = NULL;
+	if (raiz == NULL) {
+		raiz = novo;
+		return;
+	}
+	aux = raiz;
+	while (1) {
+		if (novo->chave > aux->chave) {
+			if (aux->dir == NULL) break;
+			else aux = aux->dir;
+		} else {
+			if (aux->esq == NULL) break;
+			else aux = aux->esq;
+		}
+	}
+	if (novo->chave > aux->chave) {
+		aux->dir = novo;
+	} else {
+		aux->esq = novo;
+	}
+}
+
+void em_ordem(membro *aux) {
+	if (aux->esq != NULL) em_ordem(aux->esq);
+	printf("%d\t", aux->chave);
+	if (aux->dir != NULL) em_ordem(aux->dir);
+}
+
+void excluirABB(int qual) {
+	if (raiz == NULL) return;
+
+	aux = raiz;
+	ant = NULL;
+
+	while (aux != NULL) {
+		if (aux->chave == qual) break;
+		else if (qual < aux->chave) {
+			ant = aux;
+			aux = aux->esq;
+		} else {
+			ant = aux;
+			aux = aux->dir;
+		}
+	}
+
+	if (aux == NULL) {
+		printf("\n%d nao existe na ABB!\n", qual);
+		return;
+	}
+
+	if (aux == raiz && aux->dir == NULL && aux->esq == NULL) {
+		free(raiz);
+		raiz = NULL;
+		return;
+	}
+
+	if (aux->dir == NULL && aux->esq == NULL) {
+		if (aux->chave > ant->chave) {
+			ant->dir = NULL;
+		} else {
+			ant->esq = NULL;
+		}
+		free(aux);
+		return;
+	}
+
+	if (aux->dir != NULL) {
+		ant = aux->dir;
+		if (ant->esq == NULL) {
+			aux->chave = ant->chave;
+			aux->dir = ant->dir;
+			free(ant);
+			return;
+		}
+		ant = aux -> dir;
+		while (ant->esq->esq != NULL) {
+			ant = ant->esq;
+		}
+		aux->chave = ant->esq->chave;
+		aux = ant->esq;
+		ant->esq = aux->dir;
+		free(aux);
+		return;
+	} else {
+		ant = aux->esq;
+		if (ant->dir == NULL) {
+			aux->chave = ant->chave;
+			aux->esq = ant->esq;
+			free(ant);
+			return;
+		}
+		while (ant->dir->dir != NULL) {
+			ant = ant->dir;
+		}
+		aux->chave = ant->dir->chave;
+		aux = ant->dir;
+		ant->dir = aux->esq;
+		free(aux);
+		return;
+	}
+}
+
+int main() {
+	raiz = NULL;
+	inserir_ABB(53);
+	inserir_ABB(41);
+	inserir_ABB(79);
+	inserir_ABB(32);
+	inserir_ABB(51);
+	inserir_ABB(60);
+	excluirABB(53);
+	em_ordem(raiz);
+	printf("\n");
+	return 0;
+}

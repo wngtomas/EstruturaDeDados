@@ -1,0 +1,166 @@
+#include<stdio.h>
+#include<malloc.h>
+
+typedef struct temp {
+    int chave;
+    struct temp *prox;
+    struct temp *ant;
+} membro;
+
+membro *aux, *start, *novo,*proximo, *fim;
+int q;
+
+void sai_do_inicio() {
+    aux = start;
+    while (aux != NULL) {
+        printf("%d\n", aux->chave);
+        aux = aux->prox;
+    }
+}
+
+void sai_do_fim() {
+    aux = fim;
+    while (aux != NULL) {
+        printf("%d\n", aux->chave);
+        aux = aux->ant;
+    }
+}
+
+void inserirLista (int dado, int p){
+	if (p<1 || p > q + 1){
+		printf("\n\t Posicao incorreta!\n\n");
+		return;
+	}
+	novo = (membro *) malloc (sizeof(membro));
+	novo -> chave = dado; q++;
+	if (start == NULL){
+		novo -> prox = NULL;
+		start = novo;
+		fim = novo;
+		return;
+	}
+	if (p == 1){
+		novo -> prox = start;
+		start->ant = novo;
+		start = novo;
+		return;
+	}
+	aux = start;
+	for (int i= 1; i <= p-2; i++) aux = aux -> prox;
+	novo -> prox = aux -> prox; // atualiza a ligação do novo com o numero que vem depois do novo
+	novo->ant = aux;
+	if (aux->prox == NULL) fim = novo;
+	else {
+    proximo = aux->prox;
+    proximo->ant = novo;
+}
+	aux -> prox = novo; // atualiza a ligação do numero anterior ao novo com o novo
+}
+
+main (){
+	start = NULL; fim = NULL; q = 0;
+	inserirLista (13,1);
+	inserirLista (1,2);
+	inserirLista (3,3);
+	inserirLista (53,4);
+	inserirLista (2,5);
+	inserirLista (73,6);
+	sai_do_inicio();
+	printf("\n");
+	sai_do_fim();
+	return 0;
+}
+
+================================================================================================================================================================================================
+
+#include<stdio.h>
+#include<malloc.h>
+
+typedef struct temp {
+    int chave;
+    struct temp *prox;
+    struct temp *ant;
+} membro;
+
+membro *aux, *start, *novo,*proximo, *fim;
+int q;
+
+void inserirLista (int dado, int p){
+	if (p<1 || p > q + 1){
+		printf("\n\t Posicao incorreta!\n\n");
+		return;
+	}
+	novo = (membro *) malloc (sizeof(membro));
+	novo -> chave = dado; q++;
+	if (start == NULL){
+		novo -> prox = NULL;
+		start = novo;
+		fim = novo;
+		return;
+	}
+	if (p == 1){
+		novo -> prox = start;
+		start->ant = novo;
+		start = novo;
+		return;
+	}
+	aux = start;
+	for (int i= 1; i <= p-2; i++) aux = aux -> prox;
+	novo -> prox = aux -> prox; // atualiza a ligação do novo com o numero que vem depois do novo
+	novo->ant = aux;
+	if (aux->prox == NULL) fim = novo;
+	else {
+    proximo = aux->prox;
+    proximo->ant = novo;
+}
+	aux -> prox = novo; // atualiza a ligação do numero anterior ao novo com o novo
+}
+
+void localizar (int dado){
+	if (start == NULL){
+		return;
+	}
+	aux = start; 
+	int t = 1;
+	while (aux != NULL){
+		if (aux -> chave == dado){
+			break;
+		}
+		aux = aux -> prox;
+		t++;
+	}
+	if (aux == NULL){
+		printf("\n%d Nao encontrado", dado);
+		return;
+	}
+	printf("\nPosicao de %d = %d", dado,t);
+	printf("\nChaves anteriores:\n");
+	aux = aux->ant;
+	while(aux != NULL){
+	printf("%d\n", aux -> chave);
+	aux = aux -> ant;	
+	}	
+}
+
+void mostrarLista (){
+	if (start == NULL) return;
+		aux = start; printf("\n\n");
+		while (aux != NULL){
+			printf("%d->", aux -> chave);
+			aux = aux -> prox;
+		}
+		printf("NULL\n\n");
+}
+
+main (){
+	start = NULL; q = 0;
+	inserirLista (13,1);
+	inserirLista (1,2);
+	inserirLista (3,3);
+	inserirLista (53,4);
+	inserirLista (2,5);
+	inserirLista (73,6);
+	mostrarLista ();
+	localizar(53);
+}
+

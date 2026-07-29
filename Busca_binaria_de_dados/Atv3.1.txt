@@ -1,0 +1,90 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<time.h>
+void bubble_sort(int v[], int t) {
+	int i, j, aux;
+	for(i = t - 1; i > 0; i--) {
+		for(j = 0; j < i; j++) {
+			if(v[j] > v[j + 1]) {
+				aux = v[j];
+				v[j] = v[j + 1];
+				v[j + 1] = aux;
+			}
+		}
+	}
+}
+int buscaBinaria(int v[], int alvo, int n) {
+	int inicio = 0, final = n - 1, meio;
+	while (inicio <= final) {
+		meio = (inicio + final) / 2;
+		if(v[meio] == alvo)
+			return meio;
+		if(v[meio] < alvo)
+			inicio = meio + 1;
+		else 
+			final = meio - 1;
+	}
+	return -1;
+}
+main () {
+	int a,b, maxN, n;
+	printf("Digite linha:> ");
+	scanf("%d", &a);
+	if(a <= 0) {
+		printf("Digite um numero maior que 0");
+		return 404;
+	}
+ 
+	printf("Digite coluna:> ");
+	scanf("%d", &b);
+	if(b <= 0) {
+		printf("Digite um numero maior que 0");
+		return 404;
+	}
+	printf("Digite Numero maximo para o sorteio:> ");
+	scanf("%d", &maxN);
+	if(maxN <= 1) {
+		printf("Digite um numero maior que 1");
+		return 404;
+	}
+	printf("Digite Numero a encontrar:> ");
+	scanf("%d", &n);
+	if(n < 0 || n > maxN) {
+		printf("Voce precisa escrever um numero que seja valido!");
+		return 404;	
+	}
+ 
+	int v[a][b];
+	srand(time(NULL));
+	printf("\n  -=-  Matriz Sorteada  -=-\n");
+	for(int i = 0; i < a; i++){
+		printf("\n\t");
+		for(int j = 0; j < b; j++){
+			v[i][j] = rand() % maxN;
+			printf("%d  ", v[i][j]);
+		}
+	}
+	printf("\n\n  -=-  Matriz Ordenada  -=-\n");
+	bool achou = false;
+	int pos1 = -1, pos2 = -1;
+	for(int i=0;i < a; i++){
+		bubble_sort(v[i], b);
+		printf("\n\t");
+		for(int j=0; j < b; j++){
+			printf("%d  ", v[i][j]);
+		}
+		if(!achou) {
+			int busca = buscaBinaria(v[i], n, b);
+			if(busca != -1) {
+				achou = true;	
+				pos1 = i + 1;
+				pos2 = busca + 1;
+			}
+		}
+	}
+	printf("\n\n");
+	if(achou && pos1 != -1 && pos2 != -1) printf("O numero %d foi encontrado na posicao [%d][%d]!", n, pos1, pos2);
+	else printf("Nao encontrei o numero %d", n);
+ 
+}
+ 

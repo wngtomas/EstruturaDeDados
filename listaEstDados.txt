@@ -1,0 +1,77 @@
+#include<stdio.h>
+#include<malloc.h>
+
+typedef struct temp{
+	int chave;
+	struct temp *prox;
+}membro;
+
+membro *novo, *start, *aux;
+int q;
+
+void inserirLista (int dado, int p){
+	if (p<1 || p > q + 1){
+		printf("\n\t Posicao incorreta!\n\n");
+		return;
+	}
+	novo = (membro *) malloc (sizeof(membro));
+	novo -> chave = dado; q++;
+	if (start == NULL){
+		novo -> prox = NULL;
+		start = novo;
+		return;
+	}
+	if (p == 1){
+		novo -> prox = start;
+		start = novo;
+		return;
+	}
+	aux = start;
+	for (int i= 1; i <= p-2; i++) aux = aux -> prox;
+	novo -> prox = aux -> prox; // atualiza a ligação do novo com o numero que vem depois do novo
+	aux -> prox = novo; // atualiza a ligação do numero anterior ao novo com o novo
+}
+
+void removerLista (int p){
+	if (p<1 || p>q){
+		printf("\n\t Posicao incorreta!\n\n");
+		return;
+	}
+	q --;
+	if (p == 1){
+		aux = start;
+		start = start -> prox;
+		free (aux);
+		return;
+	} 
+	aux = start;
+	for (int i = 1; i <= p-2; i++) aux = aux -> prox;
+	novo = aux -> prox;
+	aux -> prox = novo -> prox; // passa o null q vem dps do novo pro aux 
+	free (novo);
+}
+
+void mostrarLista (){
+	if (start == NULL) return;
+		aux = start; printf("\n\n");
+		while (aux != NULL){
+			printf("%d->", aux -> chave);
+			aux = aux -> prox;
+		}
+		printf("NULL\n\n");
+}
+
+main (){
+	start = NULL; q = 0;
+	inserirLista (13,1);
+	inserirLista (1,2);
+	inserirLista (3,3);
+	inserirLista (53,4);
+	inserirLista (2,5);
+	inserirLista (73,6);
+	mostrarLista ();
+	removerLista(5); 
+	mostrarLista ();
+	removerLista(1); 
+	mostrarLista ();
+}

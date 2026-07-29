@@ -1,0 +1,121 @@
+Heitor Lima
+Luan Pascoal
+Tomás Wong
+Vinicius Tega
+
+Prof: Gerson Pastre
+
+==========================================================================================================
+
+#include<stdio.h>
+#include<malloc.h>
+ 
+bool isPrimo(int n) {
+
+	int x = 2;
+
+	bool primo = true;
+
+	while(primo && x < n) {
+
+		if(n % x == 0) 
+
+			primo = false;
+
+		else 
+
+			x++;
+
+	}
+
+	return primo;
+
+}
+
+main() {
+
+	int x, *p;
+
+	do {
+
+		printf("Tamanho do vetor: ");
+
+		scanf("%d", &x);
+
+	} while (x <= 0);
+
+	int *vetor = (int *) malloc (x * sizeof(int));
+
+	printf("\n");
+
+	int n = 1;
+
+	bool primo = false;
+
+	for(int i = 0; i < x; i++) {
+
+		vetor[i] = n;
+
+		printf("%d\t", vetor[i]);
+
+		primo = false;
+
+		while(!primo) {
+
+			n++;
+
+			primo = isPrimo(n);
+
+		}
+
+	}
+
+	printf("\n");
+
+}
+ 
+==========================================================================================================
+
+#include<stdio.h>
+#include<malloc.h>
+#include<time.h>
+#include<stdlib.h>
+
+void mostraMatriz(int **matriz, int *vetor, int n)
+{
+	for (int i = 0; i < n; i++) {
+		for (int j = 0; j < vetor[i]; j++) 
+			printf("\t%d", matriz[i][j]);
+		printf("\n");
+	}
+}
+	
+main()
+{
+	int lin, col;
+	do {
+		printf("Digite o numero de linhas: ");
+		scanf("%d", &lin);
+	} while(lin <= 0);
+	
+	int **m = (int**) malloc (lin * sizeof(int*));
+	int *v = (int*) malloc (lin * sizeof(int));
+	// salva o numero de colunas
+	
+	srand(time(NULL));
+	
+	for (int i =0; i<lin;i++)
+	{
+		do {
+			printf("Digite o numero de colunas da linha %d: ", i+1);
+			scanf("%d", &col);	
+		} while(col <= 0);
+		
+		v[i] = col;
+		m[i] = (int*) malloc (col * sizeof(int));
+		for (int j = 0; j < col; j++) m[i][j] = rand() % 1000;
+	}
+	printf("\n\t-=- Matriz -=-\n\n");
+	mostraMatriz(m, v, lin);
+	printf("\n");
+}

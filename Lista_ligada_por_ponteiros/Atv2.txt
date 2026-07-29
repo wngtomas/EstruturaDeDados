@@ -1,0 +1,143 @@
+#include <stdio.h>
+#include <malloc.h>
+
+typedef struct temp {
+	int chave;
+	struct temp *prox;
+} membro;
+
+membro *novo, *start = NULL, *here = NULL, *aux, *resto, *fimHere;
+int q;
+
+void inserirListaStart (int dado, int p) {
+	if (p<1 || p > q + 1) {
+		printf("\n\t Posicao incorreta!\n\n");
+		return;
+	}
+	novo = (membro *) malloc (sizeof(membro));
+	novo -> chave = dado; q++;
+	if (start == NULL) {
+		novo -> prox = NULL;
+		start = novo;
+		return;
+	}
+	if (p == 1) {
+		novo -> prox = start;
+		start = novo;
+		return;
+	}
+	aux = start;
+	for (int i= 1; i <= p-2; i++) aux = aux -> prox;
+	novo -> prox = aux -> prox;
+	aux -> prox = novo;
+}
+
+void inserirListaHere (int dado, int p) {
+	if (p<1 || p > q + 1) {
+		printf("\n\t Posicao incorreta!\n\n");
+		return;
+	}
+	novo = (membro *) malloc (sizeof(membro));
+	novo -> chave = dado; q++;
+	if (here == NULL) {
+		novo -> prox = NULL;
+		here = novo;
+		return;
+	}
+	if (p == 1) {
+		novo -> prox = here;
+		here = novo;
+		return;
+	}
+	aux = here;
+	for (int i= 1; i <= p-2; i++) aux = aux -> prox;
+	novo -> prox = aux -> prox;
+	aux -> prox = novo;
+}
+
+void mostrarListaStart () {
+	if (start == NULL) return;
+	aux = start;
+	printf("\n\nLista START:");
+	while (aux != NULL) {
+		printf("%d->", aux -> chave);
+		aux = aux -> prox;
+	}
+	printf("NULL\n\n");
+}
+
+void mostrarListaHere () {
+	if (here == NULL) return;
+	aux = here;
+	printf("\n\nLista HERE:");
+	while (aux != NULL) {
+		printf("%d->", aux -> chave);
+		aux = aux -> prox;
+	}
+	printf("NULL\n\n");
+}
+
+void mostrarListaEmendada () {
+	if (start == NULL) return;
+	aux = start;
+	printf("\n\nLista EMENDADA:");
+	while (aux != NULL) {
+		printf("%d->", aux -> chave);
+		aux = aux -> prox;
+	}
+	printf("NULL\n\n");
+}
+
+void emendarListas() {
+	if (start == NULL) {
+		start = here;
+	} else {
+		aux = start;
+		while (aux -> prox != NULL)
+		aux = aux -> prox;
+		aux -> prox = here;
+	}
+}
+
+void emendarListas2(int numero) { 
+	if (start == NULL) {
+		printf("Lista 1 vazia");
+		return;
+	} 
+	aux = start;
+	while (aux != NULL && aux -> chave != numero){
+		aux = aux -> prox;
+	}
+	if (aux == NULL){
+		printf("Valor %d nao encontrado na lista START\n", numero);
+		return;
+	}
+	resto = aux -> prox;
+	aux -> prox = here;
+	if (here!= NULL){
+	fimHere = here;
+		while (fimHere -> prox != NULL){
+		fimHere = fimHere -> prox;
+	}
+		fimHere -> prox = resto;
+	}
+}
+
+int main() {
+	inserirListaStart(1,1);
+	inserirListaStart(2,2);
+	inserirListaStart(3,3);
+
+	inserirListaHere(4,1);
+	inserirListaHere(5,2);
+	inserirListaHere(6,3);
+
+	mostrarListaStart();
+	mostrarListaHere();
+
+	emendarListas();
+	mostrarListaEmendada();
+	//emendarListas2(2);
+	//mostrarListaEmendada();
+}
+

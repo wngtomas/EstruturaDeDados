@@ -1,0 +1,74 @@
+
+#include<stdio.h>
+
+#include<malloc.h>
+ 
+void functione(int *x) {
+
+	int n = 0;
+
+	for(int i = 1; i <= *x; i++)
+
+		n += i;
+
+	*x = n;
+
+}
+ 
+main() {
+
+	int *x = (int*) malloc (sizeof(int));
+
+	do {
+
+		printf("Digite um numero para x > 1: ");
+
+		scanf("%d", x);
+
+	} while(*x <= 1);
+
+	functione(x);
+
+	printf("O numero %d e ", *x);
+
+	if(*x % 2 == 0) printf("par!");
+
+	else printf("impar!");
+
+}
+ 
+
+================================================================================
+
+#include <stdio.h>
+
+void alteravalor(int v[7], int *preco) {
+   for (int i = 0; i < 7; i++) {
+       if (*preco > 100) {
+           v[i] += 3;
+       } else {
+           v[i] += 2;
+       }
+   }
+}
+int main() {
+   int v[7];
+   int preco;
+   for (int i = 0; i < 7; i++) {
+       printf("Digite a quantidade vendida no dia %d: ", i + 1);  
+       scanf("%d", &v[i]);
+   }
+   
+   do {
+       printf("Digite o preco: ");
+       scanf("%d", &preco); 
+   } while (preco <= 0);
+  
+   alteravalor(v, &preco);  
+   
+   printf("Vetor apos alterações:\n");
+   for (int i = 0; i < 7; i++) {
+       printf("Dia %d: %d\n", i + 1, v[i]);
+   }
+   return 0;
+}
